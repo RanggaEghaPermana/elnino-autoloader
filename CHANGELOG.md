@@ -19,7 +19,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 * `Retrying automatically` messages now show the attempt that just failed: `(attempt 1/3)`, then `(attempt 2/3)`; the third failure reports `Auto-retry limit reached (attempt 3/3)`.
 * Bumped the build version from 1.0.8-beta13 to 1.0.8-beta14.
-* Added `changelogs/v1.0.8-beta14.md`; published as a GitHub pre-release.
+* Added `changelogs/v1.0.8-beta14.md`.
 
 ## [v1.0.8-beta13] - 2026-12-30
 
