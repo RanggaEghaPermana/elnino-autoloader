@@ -137,11 +137,11 @@ async function main() {
 
   if (!result.ok) {
     logger.error(`verdict: ${result.verdict}`);
-    schedule_auto_retry(result.verdict);
+    logger.info('Close and reopen the ElNino app, or fully turn off and restart your PS5, then try again.');
+    set_status('Failed - close and reopen the app');
     return;
   }
 
-  clear_retry_count();
   show_success();
   logger.info(`pid = ${result.verdict}`);
 
@@ -279,52 +279,6 @@ function show_success() {
     set_status('Jailbroken');
   } catch (ignore) {}
 }
-//#region Auto-retry
-// Testers report that transient P12FD / stage failures clear on a second
-// attempt without rebooting. Reload the page automatically (up to twice) so
-// users get that second chance without manually hitting reload.
-const AUTO_RETRY_KEY = 'elnino_auto_retry_count';
-const AUTO_RETRY_MAX = 2;
-function read_retry_count() {
-  try {
-    const v = Number(window.sessionStorage.getItem(AUTO_RETRY_KEY) || '0');
-    if (Number.isFinite(v) && v >= 0) return v;
-  } catch (ignore) {}
-  try {
-    const v = Number(window.name || '0');
-    if (Number.isFinite(v) && v >= 0) return v;
-  } catch (ignore) {}
-  return 0;
-}
-function write_retry_count(n) {
-  try { window.sessionStorage.setItem(AUTO_RETRY_KEY, String(n)); } catch (ignore) {}
-  try { window.name = String(n); } catch (ignore) {}
-}
-function clear_retry_count() {
-  try { window.sessionStorage.removeItem(AUTO_RETRY_KEY); } catch (ignore) {}
-  try { window.name = ''; } catch (ignore) {}
-}
-function schedule_auto_retry(verdict) {
-  const text = String(verdict || '');
-  if (!/^(?:P12FD_|P12V|P12VB|STAGE_STOP)/.test(text)) return;
-  const done = read_retry_count();
-  const failedAttempt = done + 1;
-  if (done >= AUTO_RETRY_MAX) {
-    clear_retry_count();
-    logger.info(`Auto-retry limit reached (attempt ${failedAttempt}/${AUTO_RETRY_MAX + 1}) - restart PS5 and try again.`);
-    return;
-  }
-  write_retry_count(done + 1);
-  logger.info(`=== Retrying automatically (attempt ${failedAttempt}/${AUTO_RETRY_MAX + 1}) without rebooting ===`);
-  set_status(`Retrying (${failedAttempt}/${AUTO_RETRY_MAX + 1})...`);
-  setTimeout(() => {
-    try { window.location.reload(); } catch (ignore) {
-      try { window.location.href = window.location.href; } catch (ignore2) {}
-    }
-  }, 1200);
-}
-//#endregion
-
 //#endregion
 
 main().catch((error) => logger.error((error && error.stack) || error));
