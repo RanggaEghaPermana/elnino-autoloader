@@ -129,7 +129,7 @@ def check_page_staging():
             "file:/data/elnino_autoloader/autoload.elf",
             "'http://127.0.0.1:9021/?uri=' + encodeURIComponent(payloadUrl)",
             "params.get('noautoload')",
-            "params.get('handoff') === '0' || params.get('stay') === '1'",
+            "stayParams.get('handoff') === '0' || stayParams.get('stay') === '1'",
             "params.get('nopld')",
             "params.get('autoloaddelay') || params.get('plddelay')",
             "Math.max(0, Math.min(60000, Number(delayMatch[1]))) : 500",
