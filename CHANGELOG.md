@@ -12,12 +12,12 @@ All notable changes to this project will be documented in this file.
 
 ## [v1.0.8-beta11] - 2026-12-29
 
+### Added
+* Automatic page-reload retry after transient exploit failures (`P12FD_*`, `P12V*`, `P12VB*`, `STAGE_STOP*`): up to 2 retries (3 attempts total), 1200 ms between attempts, counter cleared on success. Testers report the second immediate attempt often succeeds without rebooting.
+
 ### Changed
 * Kept the proven 500 ms Payload Manager handoff delay (the attempted 2000 ms change was cancelled/reverted before building).
-* Investigating the handoff connection error separately without changing the default delay.
-
-### Version
-* Bumped the build version from 1.0.8-beta10 to 1.0.8-beta11; `changelogs/v1.0.8-beta11.md` documents the investigation.
+* Bumped the build version from 1.0.8-beta10 to 1.0.8-beta11; `changelogs/v1.0.8-beta11.md` updated.
 
 ## [v1.0.8-beta10] - 2026-12-29
 
