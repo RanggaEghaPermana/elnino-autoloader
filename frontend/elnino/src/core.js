@@ -13,8 +13,8 @@ const logger = {
   },
 
   log(prefix, msg) {
+    const line = `${prefix} ${String(msg).replace(/\n/g, `\n${prefix} `)}\n`;
     if (this.console) {
-      const line = `${prefix} ${String(msg).replace(/\n/g, `\n${prefix} `)}\n`;
       if (prefix === '[-]') {
         // Negative/error lines render red, and a restart notice is surfaced.
         const span = document.createElement('span');

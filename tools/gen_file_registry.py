@@ -138,6 +138,7 @@ def build_manifest(files, version, build_time, app_dir, pointer_path, marker_pat
         "/install",
         "/version",
         "/logs",
+        "/log",
         "/clear-webkit-data",
         "/exit",
 
