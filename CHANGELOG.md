@@ -10,6 +10,15 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta09] - 2026-12-29
+
+### Fixed
+* `P12FD_ENTRY_MISS` / low success rate on busy main-user profiles (10 tries ~2 successes, guest user succeeds immediately): reduced the post-donor-free settle sleep in the P12FD reclaim chain from 10 ms to 1 ms so the fd-table `dup` allocates from the freshly freed donor pages before background WebKit/kernel allocations steal them. Regenerated `boot.fast.min.js`.
+
+### Changed
+* Bumped the build version from 1.0.8-beta08 to 1.0.8-beta09.
+* Added `changelogs/v1.0.8-beta09.md`.
+
 ## [v1.0.8-beta08] - 2026-12-29
 
 ### Fixed
