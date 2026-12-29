@@ -145,15 +145,8 @@ async function main() {
   show_success();
   logger.info(`pid = ${result.verdict}`);
 
-  // Payload Manager handoff is enabled by default so users land in Payload
-  // Manager automatically. Pass ?handoff=0 or ?stay=1 to stay on this page
-  // for log screenshots/readable logs; ?noautoload=1 / ?nopld=1 also skip it.
-  const stayParams = new URLSearchParams(window.location.search || '');
-  if (stayParams.get('handoff') === '0' || stayParams.get('stay') === '1') {
-    logger.info('=== Jailbreak complete - staying on this page (handoff disabled) ===');
-    set_status('Jailbroken');
-    return;
-  }
+  // Payload Manager handoff is always enabled after a successful jailbreak.
+  // Use ?noautoload=1 / ?nopld=1 only for diagnostic/browser testing.
 
   // Chain is done and elfldr is up on 127.0.0.1:9021. Auto-load the Payload
   // Manager the same way the working button does: a TOP-LEVEL NAVIGATION to
