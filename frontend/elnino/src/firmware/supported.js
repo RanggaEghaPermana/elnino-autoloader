@@ -2,7 +2,7 @@
 //
 // Edit this list to add or remove firmwares. Each entry must be the
 // dotted version string exactly as detected from the console user-agent
-// (major.minor, minor as two hex digits) — e.g. '14.22', '14.23'.
+// (major.minor, minor as two hex digits) ÔÇö e.g. '14.22', '14.23'.
 //
 // For a firmware to actually run, matching offset and calibration files
 // must also exist:

@@ -1,4 +1,4 @@
-// PS5 firmware 14.40 PROBE PLACEHOLDER — 14.23-derived heap-groom geometry so
+// PS5 firmware 14.40 PROBE PLACEHOLDER ÔÇö 14.23-derived heap-groom geometry so
 // the WebKit stage can attempt the groom on 14.40 and report CAL data through
 // the beacon channel. calibrated:false means the geometry has not been
 // independently mapped for this firmware.
