@@ -10,6 +10,15 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta11] - 2026-12-29
+
+### Fixed
+* Payload Manager handoff connection error ("cannot connect to the internet") after jailbreak: increased the default wait before navigating to `http://127.0.0.1:9021/` from 500 ms to 2000 ms so elfldr has time to start and bind port 9021. `?autoloaddelay=<ms>` still overrides the delay.
+
+### Changed
+* Bumped the build version from 1.0.8-beta10 to 1.0.8-beta11.
+* Added `changelogs/v1.0.8-beta11.md`.
+
 ## [v1.0.8-beta10] - 2026-12-29
 
 ### Changed
