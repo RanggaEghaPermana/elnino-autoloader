@@ -137,6 +137,15 @@ async function main() {
   show_success();
   logger.info(`pid = ${result.verdict}`);
 
+  // Tester builds keep the page open so the on-screen log can be screenshotted.
+  // Payload Manager handoff is disabled by default; pass ?handoff=1 to opt in.
+  const stayParams = new URLSearchParams(window.location.search || '');
+  if (stayParams.get('handoff') !== '1') {
+    logger.info('=== Jailbreak complete - staying on this page (autoload disabled) ===');
+    set_status('Jailbroken');
+    return;
+  }
+
   // Chain is done and elfldr is up on 127.0.0.1:9021. Auto-load the Payload
   // Manager the same way the working button does: a TOP-LEVEL NAVIGATION to
   // elfldr's ?uri endpoint (NOT XHR -- a navigation to http://127.0.0.1 is not
