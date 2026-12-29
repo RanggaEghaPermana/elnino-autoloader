@@ -12,10 +12,14 @@ All notable changes to this project will be documented in this file.
 
 ## [v1.0.8-beta14] - 2026-12-30
 
+### Testers and feedback
+* We tested every beta from `1.0.8-beta01` through `1.0.8-beta14` and picked this build as the latest test candidate. Please test `v1.0.8-beta14` and share feedback at [t.me/eymenhudafeedback](https://t.me/eymenhudafeedback).
+* Exploit base includes upstream [BreadJS/elnino PR #54](https://github.com/BreadJS/elnino/pull/54).
+
 ### Changed
 * `Retrying automatically` messages now show the attempt that just failed: `(attempt 1/3)`, then `(attempt 2/3)`; the third failure reports `Auto-retry limit reached (attempt 3/3)`.
 * Bumped the build version from 1.0.8-beta13 to 1.0.8-beta14.
-* Added `changelogs/v1.0.8-beta14.md`.
+* Added `changelogs/v1.0.8-beta14.md`; published as a GitHub pre-release.
 
 ## [v1.0.8-beta13] - 2026-12-30
 
