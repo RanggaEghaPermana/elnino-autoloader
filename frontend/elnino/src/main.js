@@ -99,7 +99,7 @@ async function main() {
     return;
   }
 
-  logger.info(`Detected PS5 firmware ${FW_VERSION} ÔÇö supported.`);
+  logger.info(`Detected PS5 firmware ${FW_VERSION} - supported.`);
 
   await load_script(`src/firmware/offsets/${FW_VERSION}.js`);
   if (typeof OFFSETS === 'undefined' || OFFSETS.firmware !== FW_VERSION) {
@@ -240,7 +240,7 @@ function show_firmware(fw, supported) {
   try {
     const el = document.getElementById('fw-detect');
     if (!el) return;
-    el.textContent = `PS5 firmware ${fw} ÔÇö ${supported ? 'supported' : 'not supported'}`;
+    el.textContent = `PS5 firmware ${fw} - ${supported ? 'supported' : 'not supported'}`;
     el.classList.remove('fw-ok', 'fw-bad');
     el.classList.add(supported ? 'fw-ok' : 'fw-bad');
     el.hidden = false;
