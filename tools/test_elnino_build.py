@@ -77,7 +77,7 @@ def check_page_staging():
             "elfldr.elf",
             "src/main.js",
             "src/core.js",
-            "src/native/boot.fast.js",
+            "src/native/boot.fast.min.js",
             "src/native/rop.js",
             "src/native/call.js",
             "src/native/arena.js",
@@ -104,7 +104,7 @@ def check_page_staging():
             "src/webkit.js",
             "src/native/boot.original.js",
             "src/native/boot.js",
-            "src/native/boot.fast.min.js",
+            "src/native/boot.fast.js",
             "src/poc",
         ):
             require(not os.path.exists(os.path.join(output, retired)),

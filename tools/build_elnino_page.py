@@ -9,7 +9,7 @@ ElNino chain actually loads offline:
   index.html, styles.css, project-logo.png, elfldr.elf
   src/core.js, src/main.js
   src/firmware/**, src/webkit/**
-  src/native/boot.fast.js, src/native/rop.js, src/native/call.js,
+  src/native/boot.fast.min.js, src/native/rop.js, src/native/call.js,
   src/native/arena.js, src/userland.js
 
 The debug boot copies (boot.original.js, boot.js) and the unused inlined payload
@@ -33,7 +33,7 @@ REQUIRED_FILES = (
     "elfldr.elf",
     "src/main.js",
     "src/core.js",
-    "src/native/boot.fast.js",
+    "src/native/boot.fast.min.js",
     "src/native/rop.js",
     "src/native/call.js",
     "src/native/arena.js",
@@ -46,6 +46,7 @@ REQUIRED_FILES = (
 
 # Present in source for development/debugging but never staged into the installer.
 UNSTAGED_FILES = (
+    "src/native/boot.fast.js",
     "src/native/boot.original.js",
     "src/native/boot.js",
     "src/poc",
