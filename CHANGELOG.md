@@ -10,6 +10,13 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta05] - 2026-12-29
+
+### Changed
+* Tester builds now stay on the ElNino page after `Jailbreak complete` so the on-screen log can be screenshotted. Payload Manager / autoloader handoff is disabled by default; pass `?handoff=1` to opt in.
+* Bumped the build version from 1.0.8-beta04 to 1.0.8-beta05.
+* Added `changelogs/v1.0.8-beta05.md`.
+
 ## [v1.0.8-beta04] - 2026-12-29
 
 ### Fixed
