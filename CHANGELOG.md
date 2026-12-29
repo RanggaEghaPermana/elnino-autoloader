@@ -10,6 +10,13 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta15] - 2026-12-30
+
+### Changed
+* Removed the automatic reload/retry system completely (`schedule_auto_retry`, retry counters, `Attempt N/3` and `Retrying automatically` logs). Automatic same-process reload after a P12FD failure could freeze at FontRanges or succeed with a shutdown kernel panic.
+* Failure now shows an on-page alert: close and reopen the ElNino app, or fully turn off and restart the PS5, then try again. Logs on screen remain available for screenshots.
+* Bumped the build version from 1.0.8-beta14 to 1.0.8-beta15 and added `changelogs/v1.0.8-beta15.md`.
+
 ## [v1.0.8-beta14] - 2026-12-30
 
 ### Testers and feedback
