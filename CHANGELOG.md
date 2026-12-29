@@ -10,6 +10,16 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta08] - 2026-12-29
+
+### Fixed
+* Reverted the beta06 atomic `close(tgtFd)` + `pipe2()` ROP chain after the "not enough free system memory" popup reproduced on both the autoloader beta06 ELF and the server-served ElNino page (the only shared change was the custom ROP chain). Restored the two proven `p12_frame(6, ...)` / `p12_frame(687, ...)` calls and regenerated `boot.fast.min.js` from the reverted source.
+* Removed the page network `/log` beacon/fetch attempts and staged only the minified boot script (carried over from the beta07 work).
+
+### Changed
+* Bumped the build version from 1.0.8-beta07 to 1.0.8-beta08.
+* Added `changelogs/v1.0.8-beta08.md`.
+
 ## [v1.0.8-beta07] - 2026-12-29
 
 ### Fixed
