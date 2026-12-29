@@ -140,11 +140,12 @@ async function main() {
   show_success();
   logger.info(`pid = ${result.verdict}`);
 
-  // Tester builds keep the page open so the on-screen log can be screenshotted.
-  // Payload Manager handoff is disabled by default; pass ?handoff=1 to opt in.
+  // Payload Manager handoff is enabled by default so users land in Payload
+  // Manager automatically. Pass ?handoff=0 or ?stay=1 to stay on this page
+  // for log screenshots/readable logs; ?noautoload=1 / ?nopld=1 also skip it.
   const stayParams = new URLSearchParams(window.location.search || '');
-  if (stayParams.get('handoff') !== '1') {
-    logger.info('=== Jailbreak complete - staying on this page (autoload disabled) ===');
+  if (stayParams.get('handoff') === '0' || stayParams.get('stay') === '1') {
+    logger.info('=== Jailbreak complete - staying on this page (handoff disabled) ===');
     set_status('Jailbroken');
     return;
   }
