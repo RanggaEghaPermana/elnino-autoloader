@@ -10,6 +10,17 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta12] - 2026-12-30
+
+### Added
+* Start-of-attempt log line `=== Attempt N/3 ===` on every page load/auto-retry so testers can see which attempt is running.
+
+### Changed
+* Bumped the build version from 1.0.8-beta11 to 1.0.8-beta12.
+* Added `changelogs/v1.0.8-beta12.md`.
+* Kept beta11 behavior: automatic reload retry up to 3 attempts for `P12FD_*`, `P12V*`, `P12VB*`, `STAGE_STOP*`, 500 ms Payload Manager handoff, 1 ms P12FD reclaim settle, minified boot, ASCII logs.
+* No `?simfail` switch in the autoloader page.
+
 ## [v1.0.8-beta11] - 2026-12-29
 
 ### Added
