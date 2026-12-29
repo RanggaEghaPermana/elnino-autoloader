@@ -8,6 +8,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdatomic.h>
+#include <time.h>
+#include <unistd.h>
 #include <microhttpd.h>
 
 #include "wkali.h"
@@ -25,7 +27,20 @@
  * Do not restrict unless that flow changes. */
 #define CORS_ORIGIN "*"
 
-/* Shared flag — set to 0 by a successful /install or /exit, read by the main loop.
+/* Append page log chunks to /data so testers can retrieve them after a run. */
+static void append_page_log(const char *data, size_t len) {
+    if (!data || len == 0) return;
+    if (len > 8192) len = 8192;
+    FILE *f = fopen("/data/elnino_autoloader/autoloader.log", "a");
+    if (!f) return;
+    fprintf(f, "[%lld] ", (long long)time(NULL));
+    fwrite(data, 1, len, f);
+    if (data[len - 1] != '\n') fputc('\n', f);
+    fflush(f);
+    fsync(fileno(f));
+    fclose(f);
+}
+/* Shared flag ÔÇö set to 0 by a successful /install or /exit, read by the main loop.
  * atomic so the store in a connection thread is visible to the main loop. */
 atomic_int http_keep_running = 1;
 
@@ -65,15 +80,13 @@ enum MHD_Result http_on_request(void *cls, struct MHD_Connection *conn,
 
     (void)cls;
     (void)version;
-    (void)upload_data;
-    (void)upload_data_size;
     /* Handle CORS Preflight (OPTIONS) */
     if (strcmp(method, "OPTIONS") == 0) {
         struct MHD_Response *resp =
             MHD_create_response_from_buffer(0, NULL, MHD_RESPMEM_PERSISTENT);
         add_cors_headers(resp);
         MHD_add_response_header(resp, "Access-Control-Allow-Methods",
-                                "GET, OPTIONS");
+                                "GET, POST, OPTIONS");
         MHD_add_response_header(resp, "Access-Control-Allow-Headers",
                                 "Content-Type");
         enum MHD_Result ret = MHD_queue_response(conn, MHD_HTTP_OK, resp);
@@ -81,10 +94,26 @@ enum MHD_Result http_on_request(void *cls, struct MHD_Connection *conn,
         return ret;
     }
 
-    /* ── Initial call for a new request ────────────────────── */
+    /* ÔöÇÔöÇ Initial call for a new request ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ */
     if (*con_cls == NULL) {
         *con_cls = (void *)1;
         return MHD_YES;
+    }
+
+    /* Page log sink: POST /log appends lines to /data/elnino_autoloader/autoloader.log */
+    if (strcmp(url, ROUTE_LOG) == 0 && strcmp(method, "POST") == 0) {
+        if (*upload_data_size > 0) {
+            append_page_log(upload_data, *upload_data_size);
+            *upload_data_size = 0;
+            return MHD_YES;
+        }
+        struct MHD_Response *log_resp =
+            MHD_create_response_from_buffer(0, NULL, MHD_RESPMEM_PERSISTENT);
+        if (!log_resp) return MHD_NO;
+        add_cors_headers(log_resp);
+        enum MHD_Result log_ret = MHD_queue_response(conn, MHD_HTTP_NO_CONTENT, log_resp);
+        MHD_destroy_response(log_resp);
+        return log_ret;
     }
 
     struct MHD_Response *resp = NULL;
@@ -100,7 +129,7 @@ enum MHD_Result http_on_request(void *cls, struct MHD_Connection *conn,
 
     if (strcmp(url, ROUTE_INSTALL) == 0) {
         /* Called by the installer page once the AppCache is fully cached. The
-         * homescreen app is only installed/updated now — never on startup —
+         * homescreen app is only installed/updated now ÔÇö never on startup ÔÇö
          * so a shortcut is never created for a partial cache. On failure the
          * server stays up and the page tells the user to re-run the installer. */
         int err = installer_install_app_if_needed();
