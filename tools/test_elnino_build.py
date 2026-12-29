@@ -77,7 +77,11 @@ def check_page_staging():
             "elfldr.elf",
             "src/main.js",
             "src/core.js",
-            "src/native/boot.fast.min.js",
+            "src/native/boot.fast.js",
+            "src/native/rop.js",
+            "src/native/call.js",
+            "src/native/arena.js",
+            "src/userland.js",
             "src/webkit/arw.js",
             "src/webkit/fontranges-entry.js",
             "src/firmware/supported.js",
@@ -100,11 +104,8 @@ def check_page_staging():
             "src/webkit.js",
             "src/native/boot.original.js",
             "src/native/boot.js",
-            "src/native/boot.fast.js",
-            "src/native/rop.js",
-            "src/native/call.js",
-            "src/native/arena.js",
-            "src/userland.js",
+            "src/native/boot.fast.min.js",
+            "src/poc",
         ):
             require(not os.path.exists(os.path.join(output, retired)),
                     "legacy Wobkot file was staged: " + retired)
@@ -133,14 +134,14 @@ def check_page_staging():
             "Math.max(0, Math.min(60000, Number(delayMatch[1]))) : 500",
             "params.get('autoload') || defaultUrl",
             "window.location.href = dest",
-            "'src/native/boot.fast.min.js'",
+            "'src/native/boot.fast.js'",
             "params.get('readypoll')",
             "waitForElfldr(5000)",
         ):
             require(expected in main_js, "main.js handoff is missing: " + expected)
-        require("load_script('src/native/rop.js')" not in main_js and
-                "load_script('src/userland.js')" not in main_js,
-                "main.js must not load retired native helper modules")
+        for helper in ('src/native/rop.js', 'src/native/call.js', 'src/native/arena.js', 'src/userland.js'):
+            require("load_script('%s')" % helper in main_js,
+                    "main.js must load native helper " + helper)
 
 
 def check_embedded_payload():
