@@ -10,6 +10,16 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta03] - 2026-12-29
+
+### Fixed
+* Offline AppCache start: removed cache-busting `?v=<timestamp>` query strings from `load_script()` in the autoloader page loader. AppCache keys include the query string, so the upstream loader's `?v=` URLs missed the cached scripts and the chain never started without the installer HTTP server running.
+* Added a staging test guard that requires `script.src = src;` and rejects `?v=` in the embedded page loader.
+
+### Changed
+* Bumped the build version from 1.0.8-beta02 to 1.0.8-beta03 to force WebKit AppCache refresh.
+* Added the detailed build changelog at `changelogs/v1.0.8-beta03.md`.
+
 ## [v1.0.8-beta02] - 2026-12-29
 
 ### Changed
