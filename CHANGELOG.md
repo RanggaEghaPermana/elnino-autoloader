@@ -10,6 +10,13 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta02] - 2026-12-29
+
+### Changed
+* Bumped the build version from 1.0.8-beta01 to 1.0.8-beta02 to force the PS5 WebKit AppCache to refresh the staged ElNino page and its logger code.
+* Tester logging: added a `fetch` fallback when `navigator.sendBeacon('/log', line)` returns false or is unavailable, so page logs still reach `/data/elnino_autoloader/autoloader.log`.
+* Added the detailed build changelog at `changelogs/v1.0.8-beta02.md`.
+
 ## [v1.0.8-beta01] - 2026-12-29
 
 ### Changed
