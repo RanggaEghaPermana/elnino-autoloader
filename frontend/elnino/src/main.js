@@ -27,9 +27,12 @@ window.onunhandledrejection = function (event) {
 
 //#region Loader
 const LOAD_TIMEOUT_MS = 15000;
+const CACHE_TAG = String(Date.now());
 
 // Base URL for the rest of the src/ chain. Derived from where main.js itself
-// was loaded from, so all dependencies resolve next to the cached page.
+// was loaded from, so if index.html fell back to the GitHub Pages copy of
+// main.js, its dependencies are pulled from the same origin rather than from
+// the (possibly broken) host the page is served on.
 const CHAIN_BASE = (function () {
   const self = document.currentScript && document.currentScript.src;
   // Strip the trailing "src/main.js" (and any query string) to get the root
@@ -56,11 +59,7 @@ function load_script(src) {
       script.remove();
     }
 
-    // Ordered execution even when several scripts are fetched in parallel.
-    script.async = false;
-    // Keep the URL exactly as written: the offline AppCache manifest keys
-    // include the query string, so cache-busting `?v=` URLs would miss it.
-    script.src = src;
+    script.src = src.includes('?') ? src : `${src}?v=${CACHE_TAG}`;
     script.onload = () => {
       cleanup();
       resolve();
@@ -79,13 +78,10 @@ function load_script(src) {
 async function main() {
   await load_script('src/core.js');
   logger.init();
-  mark_time('load: src/core.js');
-  mark_time('main: start');
 
   version.init();
 
   await load_script('src/firmware/supported.js');
-  mark_time('load: src/firmware/supported.js');
 
   if (version.console !== 5) throw new Error(`Unsupported console ${version.console}`);
 
@@ -103,42 +99,35 @@ async function main() {
     return;
   }
 
-  logger.info(`Detected PS5 firmware ${FW_VERSION} - supported.`);
+  logger.info(`Detected PS5 firmware ${FW_VERSION} ÔÇö supported.`);
 
-  // Fetch the independent chain scripts in parallel; script.async=false keeps
-  // execution in insertion order so dependencies (offsets -> calibration ->
-  // impl -> arw/boot -> fontranges-entry) stay identical. The minified fast
-  // boot bundle is the default on the offline page as well.
-  const chainScripts = [
-    `src/firmware/offsets/${FW_VERSION}.js`,
-    `src/firmware/calibration/${FW_VERSION}.js`,
-    'src/firmware/impl.js',
-    'src/webkit/arw.js',
-    'src/native/boot.fast.min.js',
-    'src/webkit/fontranges-entry.js',
-  ];
-  await Promise.all(
-    chainScripts.map((src) => load_script(src).then(() => mark_time(`load: ${src}`))),
-  );
-
+  await load_script(`src/firmware/offsets/${FW_VERSION}.js`);
   if (typeof OFFSETS === 'undefined' || OFFSETS.firmware !== FW_VERSION) {
     throw new Error(`Offsets do not match firmware ${FW_VERSION}`);
   }
   if (OFFSETS.calibrated === false) {
     logger.info(`offsets: placeholder values for ${FW_VERSION}`);
   }
+  await load_script(`src/firmware/calibration/${FW_VERSION}.js`);
   if (typeof GEOMETRY === 'undefined' || GEOMETRY.firmware !== FW_VERSION) {
     throw new Error(`Calibration does not match firmware ${FW_VERSION}`);
   }
   if (!GEOMETRY.calibrated) {
     logger.info(`geometry: placeholder values for ${FW_VERSION}`);
   }
-  // Native helper modules (rop.js, call.js, arena.js, userland.js) are no
-  // longer loaded; the handful of boot-path helpers live in src/core.js.
-  mark_time('main: scripts loaded');
+  await load_script('src/firmware/impl.js');
+  await load_script('src/webkit/arw.js');
+  const bootScript = /(?:\?|&)(?:full|debug|slow)=1\b/.test(window.location.search)
+ ? 'src/native/boot.original.js'
+ : 'src/native/boot.fast.js';
+ await load_script(bootScript);
+  await load_script('src/native/rop.js');
+  await load_script('src/native/call.js');
+  await load_script('src/native/arena.js');
+  await load_script('src/userland.js');
+  await load_script('src/webkit/fontranges-entry.js');
 
   const result = await fontranges_main();
-  mark_time('main: chain returned');
 
   if (!result.ok) {
     logger.error(`verdict: ${result.verdict}`);
@@ -148,12 +137,11 @@ async function main() {
   show_success();
   logger.info(`pid = ${result.verdict}`);
 
-  // Chain is done and elfldr is up on 127.0.0.1:9021. Hand it the autoloader
-  // payload with a TOP-LEVEL NAVIGATION to elfldr's ?uri endpoint (not XHR: a
-  // navigation to http://127.0.0.1 is not mixed-content-blocked, and elfldr's
-  // sceHttp fetch then downloads + spawns the ELF itself). The payload looks
-  // for ps5_autoloader/autoload.txt on USB or /data and otherwise starts
-  // Payload Manager.
+  // Chain is done and elfldr is up on 127.0.0.1:9021. Auto-load the Payload
+  // Manager the same way the working button does: a TOP-LEVEL NAVIGATION to
+  // elfldr's ?uri endpoint (NOT XHR -- a navigation to http://127.0.0.1 is not
+  // mixed-content-blocked, so this works from https/GitHub too). elfldr
+  // downloads + spawns pldmgr itself. We wait a moment so elfldr has bound 9021.
   try {
     // Diagnostic switches: ?noautoload=1 (or ?nopld=1) skips the handoff and
     // leaves the console on this page; ?autoloaddelay=<ms> (or ?plddelay=<ms>)
@@ -185,20 +173,20 @@ async function main() {
       }
     });
     const waitForElfldr = async (timeoutMs) => {
-      const started = perf_now();
+      const started = Date.now();
       let attempts = 0;
       let lastErr = '';
-      while (perf_now() - started < timeoutMs) {
+      while (Date.now() - started < timeoutMs) {
         attempts++;
         try {
           await probeFetch('http://127.0.0.1:9021/?probe=' + attempts, 400);
-          return { ok: true, ms: Math.round(perf_now() - started), attempts, lastErr };
+          return { ok: true, ms: Math.round(Date.now() - started), attempts, lastErr };
         } catch (e) {
           lastErr = `${(e && e.name) || 'Error'}:${(e && e.message) || e}`;
         }
         await new Promise((resolve) => setTimeout(resolve, 50));
       }
-      return { ok: false, ms: Math.round(perf_now() - started), attempts, lastErr };
+      return { ok: false, ms: Math.round(Date.now() - started), attempts, lastErr };
     };
     if (params.get('probe9021') === '1') {
       logger.info('probe9021: probing elfldr 127.0.0.1:9021...');
@@ -243,6 +231,7 @@ async function main() {
     logger.error(`autoload: ${(e && e.message) || e}`);
   }
 }
+
 //#endregion
 
 //#region Firmware UI
@@ -251,7 +240,7 @@ function show_firmware(fw, supported) {
   try {
     const el = document.getElementById('fw-detect');
     if (!el) return;
-    el.textContent = `PS5 firmware ${fw} - ${supported ? 'supported' : 'not supported'}`;
+    el.textContent = `PS5 firmware ${fw} ÔÇö ${supported ? 'supported' : 'not supported'}`;
     el.classList.remove('fw-ok', 'fw-bad');
     el.classList.add(supported ? 'fw-ok' : 'fw-bad');
     el.hidden = false;
@@ -272,8 +261,8 @@ function show_success() {
   try {
     const el = document.getElementById('success-banner');
     if (el) {
-      el.textContent =
-        'Jailbreak complete! ElNino rode the wave all the way in - your PS5 is yours now. Go have some fun.';
+      el.innerHTML =
+        '\uD83C\uDFC4 <strong>Jailbreak complete!</strong> ElNino rode the wave all the way in &mdash; your PS5 is yours now. Go have some fun. \uD83E\uDD19';
       el.hidden = false;
     }
     set_status('Jailbroken');
