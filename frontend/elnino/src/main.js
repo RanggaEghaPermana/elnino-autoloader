@@ -214,7 +214,7 @@ async function main() {
     }
     const delayRaw = params.get('autoloaddelay') || params.get('plddelay') || '';
     const delayMatch = /^(\d+)$/.exec(delayRaw);
-    const delay = delayMatch ? Math.max(0, Math.min(60000, Number(delayMatch[1]))) : 500;
+    const delay = delayMatch ? Math.max(0, Math.min(60000, Number(delayMatch[1]))) : 2000;
     // The installer writes the bundled unified autoloader (with Payload
     // Manager v0.6.6 embedded) to internal storage, so handoff is fully offline.
     // elfldr's ?uri= endpoint accepts file:/ paths.
@@ -228,7 +228,7 @@ async function main() {
     const go = () => { try { window.location.href = dest; } catch (e) {} };
     // The offline app page is served from AppCache, where polling
     // 127.0.0.1:9021 can fail until its 5 s timeout and delay the handoff.
-    // Keep the proven 500 ms fixed delay as the default; ready-poll is opt-in
+    // Keep a 2000 ms fixed delay as the default so elfldr can bind 9021; ready-poll is opt-in
     // with ?readypoll=1 for diagnostics.
     const readyQuery = params.get('readypoll');
     const useReadyPoll = readyQuery === '1';

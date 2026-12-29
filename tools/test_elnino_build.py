@@ -132,7 +132,7 @@ def check_page_staging():
             "stayParams.get('handoff') === '0' || stayParams.get('stay') === '1'",
             "params.get('nopld')",
             "params.get('autoloaddelay') || params.get('plddelay')",
-            "Math.max(0, Math.min(60000, Number(delayMatch[1]))) : 500",
+            "Math.max(0, Math.min(60000, Number(delayMatch[1]))) : 2000",
             "params.get('autoload') || defaultUrl",
             "window.location.href = dest",
             "'src/native/boot.fast.min.js'",
