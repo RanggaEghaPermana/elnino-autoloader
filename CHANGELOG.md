@@ -10,6 +10,13 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta14] - 2026-12-30
+
+### Changed
+* `Retrying automatically` messages now show the attempt that just failed: `(attempt 1/3)`, then `(attempt 2/3)`; the third failure reports `Auto-retry limit reached (attempt 3/3)`.
+* Bumped the build version from 1.0.8-beta13 to 1.0.8-beta14.
+* Added `changelogs/v1.0.8-beta14.md`.
+
 ## [v1.0.8-beta13] - 2026-12-30
 
 ### Changed
