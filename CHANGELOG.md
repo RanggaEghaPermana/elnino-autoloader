@@ -10,6 +10,12 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta01] - 2026-12-29
+
+### Changed
+* Beta build (not a release): embedded ElNino page synced to upstream main with PR #54 stability fixes and tuned 1.0.8-beta01 wait timings (p12fdwait=1 ms, post-scan kernel wait 1 ms, one-time GPU DMA wait 10 ms, FontRanges yield/stage 10 ms) for faster startup on 14.23.
+* Added tester logging: ElNino page logs are posted to the local /log route and appended to /data/elnino_autoloader/autoloader.log.
+
 ## [v1.0.7] - 2026-12-27
 
 ### Changed
@@ -126,7 +132,7 @@ All notable changes to this project will be documented in this file.
 * Updated Wobkot to [`452046e`](https://github.com/ufm42/wobkot/tree/452046e)
   - Added Relapse support for FW 3.00, 3.10, 3.20, 4.00, 4.02, 4.03, 4.50, and 4.51.
 
-This expands supported firmware to **3.00–13.60**.
+This expands supported firmware to **3.00ÔÇô13.60**.
 
 ## [v0.8.3] - 2026-11-21
 
@@ -149,14 +155,14 @@ This expands supported firmware to **3.00–13.60**.
   - Added Relapse support for FW 5.00, 5.02, 5.10, and 5.50.
   - Updated offsets for FW 6.00, 6.02, 13.40, and 13.60.
 
-This expands supported firmware to **5.00–13.60**.
+This expands supported firmware to **5.00ÔÇô13.60**.
 
 ## [v0.8.0] - 2026-11-20
 
 * **Migrated to Wobkot**: Now uses [ufm42's Wobkot](https://github.com/ufm42/wobkot)
   base and Relapse implementation as the preferred exploit,
   with Poops used automatically as the fallback where appropriate.
-  This expands supported firmware to **6.00–13.60**.
+  This expands supported firmware to **6.00ÔÇô13.60**.
 
 ### Dependencies
 * Updated [ps5-webkit-remote-loader](https://github.com/itsPLK/ps5-webkit-remote-loader)
@@ -176,7 +182,7 @@ Most of this release is changes in [ps5-webkit-remote-loader](https://github.com
 
 * **Switched Relapse to [notmaj0r](https://github.com/notmaj0r)'s [Lua implementation](https://github.com/notmaj0r/remote_lua_loader)**: Adapted to run through the remote loader's new Lua runtime (LuaK1t)
 * **Fixed freezes/hangs during loading**: Resolved several causes of the loader hanging or freezing mid-load in the shared exploit runner.
-* **Modular AppCache loading**: Replaced the monolithic single-file HTML bundle (with payloads inlined as base64) with a modular architecture staged into AppCache, cutting build artifact sizes substantially (`host.py` ~11.9MB → ~3.7MB, installer `.elf` ~3.9MB → ~2.1MB).
+* **Modular AppCache loading**: Replaced the monolithic single-file HTML bundle (with payloads inlined as base64) with a modular architecture staged into AppCache, cutting build artifact sizes substantially (`host.py` ~11.9MB ÔåÆ ~3.7MB, installer `.elf` ~3.9MB ÔåÆ ~2.1MB).
 * **Automatic exploit selection**: Automatically selects the best exploit based on firmware version and network status:
   - **FW > 12.00 and FW <= 13.60**: Relapse (Poops does not support > 12.00)
   - **FW == 9.05**: Poops (Relapse does not support 9.05)
@@ -206,7 +212,7 @@ Most of this release is changes in [ps5-webkit-remote-loader](https://github.com
 * **Developer Iteration & Contributions**: Developers looking to experiment with, test, or improve Poops or Relapse can now do so easily in [ps5-webkit-remote-loader](https://github.com/itsPLK/ps5-webkit-remote-loader) by loading payloads over the network (port 9027). Any improvements made in that repo can be contributed upstream to directly benefit both projects.
 
 ### Dropped umtx2 (FW <= 5.50)
-* **Dropped Legacy umtx2 Support**: Support for firmwares 1.00–5.50 via umtx2 has been dropped in this release. That path was not receiving updates and was blocking development and architectural changes.
+* **Dropped Legacy umtx2 Support**: Support for firmwares 1.00ÔÇô5.50 via umtx2 has been dropped in this release. That path was not receiving updates and was blocking development and architectural changes.
 * **Future Lower Firmware Support**: Support for lower firmwares may be added back in the future if it is added to [ps5-webkit-remote-loader](https://github.com/itsPLK/ps5-webkit-remote-loader). Contributions to bring lower firmware support to the new unified base are welcome!
 
 ### Exploit & Stability Improvements
@@ -214,4 +220,3 @@ Most of this release is changes in [ps5-webkit-remote-loader](https://github.com
 
 ---
 For changelogs of previous releases, see [GitHub Releases](https://github.com/itsPLK/ps5-webkit-autoloader/releases).
-
