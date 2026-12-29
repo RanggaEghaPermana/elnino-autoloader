@@ -10,6 +10,15 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta10] - 2026-12-29
+
+### Changed
+* Enabled automatic Payload Manager handoff by default after a successful jailbreak (500 ms after success), so ordinary users no longer need to launch the payload manually.
+* Opt out and stay on the log page with `?handoff=0` or `?stay=1`; `?noautoload=1` / `?nopld=1` still skip the autoload step too.
+
+### Fixed
+* Carried over beta09: shortened the P12FD donor-free settle window from 10 ms to 1 ms to reduce `P12FD_ENTRY_MISS` on busy main-user profiles.
+
 ## [v1.0.8-beta09] - 2026-12-29
 
 ### Fixed
