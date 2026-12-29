@@ -10,6 +10,16 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta06] - 2026-12-29
+
+### Fixed
+* `P12FD_PIPE_SLOT_FAIL` on some consoles/firmwares: `close(p12fdTgtFd)` and `pipe2()` are now executed in a single ROP chain so a background WebKit thread cannot take the freed fd slot between the two syscalls.
+* The close return value is saved at `p12fdPipeFdsOff + 0x10` and the pipe2 return at `RESULT_OFF`.
+
+### Changed
+* Bumped the build version from 1.0.8-beta05 to 1.0.8-beta06.
+* Added `changelogs/v1.0.8-beta06.md`.
+
 ## [v1.0.8-beta05] - 2026-12-29
 
 ### Changed
