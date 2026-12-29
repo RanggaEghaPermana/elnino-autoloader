@@ -30,8 +30,12 @@ const logger = {
 
     // Tester diagnostics: persist page logs via the autoloader's local /log route.
     try {
+      let sent = false;
       if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-        navigator.sendBeacon('/log', line);
+        sent = navigator.sendBeacon('/log', line);
+      }
+      if (!sent && typeof fetch === 'function') {
+        fetch('/log', { method: 'POST', body: line, keepalive: true }).catch(() => {});
       }
     } catch (ignore_log) {}
 
