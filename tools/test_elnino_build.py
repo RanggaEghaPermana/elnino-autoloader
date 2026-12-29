@@ -138,7 +138,7 @@ def check_page_staging():
             "Math.max(0, Math.min(60000, Number(delayMatch[1]))) : 500",
             "params.get('autoload') || defaultUrl",
             "window.location.href = dest",
-            "'src/native/boot.fast.js'",
+            "'src/native/boot.fast.min.js'",
             "params.get('readypoll')",
             "waitForElfldr(5000)",
         ):
