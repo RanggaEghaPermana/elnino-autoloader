@@ -10,6 +10,13 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta13] - 2026-12-30
+
+### Changed
+* Removed the `?handoff=0` / `?stay=1` stay-on-page options. Payload Manager handoff after success is always enabled (500 ms default); only the existing diagnostic `?noautoload=1` / `?nopld=1` skip switches remain.
+* Bumped the build version from 1.0.8-beta12 to 1.0.8-beta13.
+* Added `changelogs/v1.0.8-beta13.md`.
+
 ## [v1.0.8-beta12] - 2026-12-30
 
 ### Added
