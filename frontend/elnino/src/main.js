@@ -79,6 +79,18 @@ async function main() {
   await load_script('src/core.js');
   logger.init();
 
+  // Diagnostic: ?simfail=1 shows one fake transient failure so the automatic
+  // reload/retry path can be verified without waiting for a real
+  // P12FD_ENTRY_MISS. ?simfail=always repeats it to test the retry limit.
+  const simParams = new URLSearchParams(window.location.search || '');
+  const simMode = simParams.get('simfail');
+  if (simMode && (simMode === 'always' || (simMode === '1' && read_retry_count() === 0))) {
+    const simVerdict = 'P12FD_ENTRY_MISS|SIMULATED_TEST';
+    logger.error(`verdict: ${simVerdict}`);
+    schedule_auto_retry(simVerdict);
+    return;
+  }
+
   version.init();
 
   await load_script('src/firmware/supported.js');
