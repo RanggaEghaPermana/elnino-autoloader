@@ -10,6 +10,17 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta07] - 2026-12-29
+
+### Fixed
+* "Not enough free system memory" popup risk after autoloader testing: removed page logger `sendBeacon('/log')` / `fetch('/log')` network attempts from `core.js` (the offline AppCache runtime has no local HTTP server, so these only created failed requests/memory pressure).
+* Staged the minified `src/native/boot.fast.min.js` (311,864 bytes instead of 966 KB readable source) while keeping native helper modules; lowers AppCache page size and WebKit script memory. `?unmin=1` loads readable `boot.fast.js`, `?full=1`/`?debug=1`/`?slow=1` load `boot.original.js`.
+* Updated staging/tests to stage only `boot.fast.min.js` and exclude readable `boot.fast.js`, `boot.original.js`, `boot.js`, `src/poc`.
+
+### Changed
+* Bumped the build version from 1.0.8-beta06 to 1.0.8-beta07.
+* Added `changelogs/v1.0.8-beta07.md`.
+
 ## [v1.0.8-beta06] - 2026-12-29
 
 ### Fixed
