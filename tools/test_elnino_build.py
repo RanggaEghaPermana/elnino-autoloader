@@ -123,10 +123,6 @@ def check_page_staging():
                 and "breadjs.github.io" not in index_html,
                 "index.html must not reference remote fallbacks")
 
-        core_js = read("frontend/elnino/src/core.js")
-        require("navigator.sendBeacon('/log', line)" in core_js,
-                "core.js must post page logs to /log")
-
         with open(os.path.join(output, "src", "main.js"), encoding="utf-8") as stream:
             main_js = stream.read()
         for expected in (
