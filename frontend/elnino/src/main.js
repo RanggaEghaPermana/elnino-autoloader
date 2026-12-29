@@ -81,17 +81,6 @@ async function main() {
 
   logger.info(`=== Attempt ${read_retry_count() + 1}/${AUTO_RETRY_MAX + 1} ===`);
 
-  // Diagnostic: ?simfail=1 shows one fake transient failure so the automatic
-  // reload/retry path can be verified without waiting for a real
-  // P12FD_ENTRY_MISS. ?simfail=always repeats it to test the retry limit.
-  const simParams = new URLSearchParams(window.location.search || '');
-  const simMode = simParams.get('simfail');
-  if (simMode && (simMode === 'always' || (simMode === '1' && read_retry_count() === 0))) {
-    const simVerdict = 'P12FD_ENTRY_MISS|SIMULATED_TEST';
-    logger.error(`verdict: ${simVerdict}`);
-    schedule_auto_retry(simVerdict);
-    return;
-  }
 
   version.init();
 
