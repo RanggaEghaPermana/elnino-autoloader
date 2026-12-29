@@ -143,6 +143,8 @@ def check_page_staging():
             "waitForElfldr(5000)",
         ):
             require(expected in main_js, "main.js handoff is missing: " + expected)
+        require("script.src = src;" in main_js and "?v=" not in main_js,
+                "main.js must not append cache-busting query strings to cached script URLs")
         for helper in ('src/native/rop.js', 'src/native/call.js', 'src/native/arena.js', 'src/userland.js'):
             require("load_script('%s')" % helper in main_js,
                     "main.js must load native helper " + helper)
