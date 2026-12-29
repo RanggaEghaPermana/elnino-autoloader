@@ -10,6 +10,16 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8-beta04] - 2026-12-29
+
+### Fixed
+* Replaced non-ASCII characters in screen/log output with ASCII equivalents so logs opened with legacy Turkish code pages (CP857/CP850) no longer show mojibake: `✓` becomes `[ok]`, `✗` becomes `[fail]`, `—` becomes `-`, and success-banner emoji were removed.
+* This fixes the `ÔÇö` / `Öçö` garbage seen where the UTF-8 em dash (`E2 80 94`) in `Detected PS5 firmware ... — supported.` was decoded as DOS Turkish.
+
+### Changed
+* Bumped the build version from 1.0.8-beta03 to 1.0.8-beta04.
+* Added `changelogs/v1.0.8-beta04.md`.
+
 ## [v1.0.8-beta03] - 2026-12-29
 
 ### Fixed
